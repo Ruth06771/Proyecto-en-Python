@@ -1,0 +1,40 @@
+<!-- templates/reporte_tarjetas.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Tarjetas RFID</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #000; padding: 4px; text-align: left; }
+        th { background-color: #cccccc; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Reporte de Altas y Bajas de Tarjetas RFID</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>UID</th>
+                <th>Nombre</th>
+                <th>Acción</th>
+                <th>Ejecutado por</th>
+                <th>Fecha y Hora</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.uid }}</td>
+                <td>{{ row.nombre_completo }}</td>
+                <td>{{ row.accion }}</td>
+                <td>{{ row.ejecutado_por }}</td>
+                <td>{{ row.ejecutado_en }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
